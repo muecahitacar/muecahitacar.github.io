@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>Prototyp: Paul's Gym — UX-Fallstudie von Mücahit Acar</title>
 <meta name="description" content="Paul's Gym: 24/7 Training mit persönlicher Betreuung von IFBB-Pro Paul Schorich. Individuelles Coaching, Trainings- & Ernährungspläne, Körperanalyse. Jetzt Termin buchen." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url("fonts/oswald-latin-wght-normal.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url("fonts/permanent-marker-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg:#0b0b0d;
   --bg-2:#121215;
@@ -399,9 +400,24 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
 }
 .demo-note.show{transform:translateX(-50%) translateY(0)}
 @media(prefers-reduced-motion:reduce){.demo-note{transition:none}}
+
+/* ===== Barrierefreiheit (Ergänzung) ===== */
+.legal-proto a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.skiplink{position:absolute;left:12px;top:-60px;z-index:300;background:var(--gold);color:#1a1206;padding:12px 18px;font-weight:700;border-radius:8px;text-decoration:none}
+.skiplink:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+input:focus,textarea:focus{outline:3px solid var(--gold-bright);outline-offset:2px}
+input::placeholder,textarea::placeholder{color:#9a9995}
+.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:#1a1206}
+.hero-stats .lbl{font-size:14px}.send-note{font-size:14px}.consent{font-size:14.5px}.sec-head .kicker{font-size:14px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
+<a class="skiplink" href="#inhalt">Zum Inhalt springen</a>
 <div class="proto-bar" role="note">
   <b>Prototyp</b>
   <span>Gestaltungsentwurf einer UX-Fallstudie, nicht die offizielle Website von Paul's Gym. Inhalte sind Platzhalter, Formulare senden nichts.</span>
@@ -424,10 +440,11 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
       <a href="#kontakt">Kontakt</a>
       <a href="#termin" class="btn btn-primary">Termin buchen</a>
     </div>
-    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
+<main id="inhalt">
 <!-- HERO -->
 <section class="hero wrap" id="home">
   <div class="hero-grid">
@@ -459,7 +476,7 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
 </section>
 
 <!-- MARQUEE -->
-<div class="marquee">
+<div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <span>Personal Training</span><span>Körperanalyse</span><span>Ernährungscoaching</span><span>24/7 Zugang</span><span>Trainingspläne</span><span>VIP Coaching</span>
     <span>Personal Training</span><span>Körperanalyse</span><span>Ernährungscoaching</span><span>24/7 Zugang</span><span>Trainingspläne</span><span>VIP Coaching</span>
@@ -611,13 +628,13 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
       <div class="slot-legend" aria-hidden="true"><span><i class="lg-free"></i>frei</span><span><i class="lg-active"></i>ausgewählt</span><span><i class="lg-taken"></i>bereits vergeben</span></div>
       <p class="field-label">4 · Deine Daten</p>
       <div class="form-grid">
-        <input type="text" id="bName" placeholder="Name *" autocomplete="name" maxlength="80" required/>
-        <input type="email" id="bMail" placeholder="E-Mail-Adresse *" autocomplete="email" maxlength="120" required/>
-        <input type="tel" id="bPhone" placeholder="Telefon (optional)" autocomplete="tel" maxlength="40" class="full"/>
-        <textarea id="bMsg" class="full" maxlength="2000" placeholder="Nachricht / Bemerkung (optional) — z. B. dein Ziel oder deine Trainingserfahrung"></textarea>
+        <input type="text" id="bName" aria-label="Name" placeholder="Name *" autocomplete="name" maxlength="80" required/>
+        <input type="email" id="bMail" aria-label="E-Mail-Adresse" placeholder="E-Mail-Adresse *" autocomplete="email" maxlength="120" required/>
+        <input type="tel" id="bPhone" aria-label="Telefon (optional)" placeholder="Telefon (optional)" autocomplete="tel" maxlength="40" class="full"/>
+        <textarea id="bMsg" class="full" maxlength="2000" aria-label="Nachricht / Bemerkung (optional)" placeholder="Nachricht / Bemerkung (optional) — z. B. dein Ziel oder deine Trainingserfahrung"></textarea>
       </div>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-      <label class="consent"><input type="checkbox" id="bConsent"/><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meines Termins gespeichert und verwendet werden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>. *</span></label>
+      <label class="consent"><input type="checkbox" id="bConsent"/><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meines Termins gespeichert und verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span></label>
       <div class="book-summary" id="bookSummary" aria-live="polite"></div>
       <button type="submit" class="btn btn-primary" id="bookSubmit">Termin verbindlich buchen</button>
       <p class="send-note">Du erhältst direkt eine Bestätigung per E-Mail — inklusive Link, falls du den Termin absagen musst.</p>
@@ -643,13 +660,13 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
       <p style="color:var(--muted);margin-bottom:8px">Schreib mir gerne eine Nachricht oder buche oben einen Beratungstermin. Ich freue mich, von dir zu hören!</p>
       <form id="contactForm" novalidate>
         <div class="form-grid" style="margin-top:18px">
-          <input type="text" id="cName" placeholder="Name *" autocomplete="name" maxlength="80" class="full" required/>
-          <input type="email" id="cMail" placeholder="E-Mail-Adresse *" autocomplete="email" maxlength="120" class="full" required/>
-          <input type="tel" id="cPhone" placeholder="Telefon (optional)" autocomplete="tel" maxlength="40" class="full"/>
-          <textarea id="cMsg" class="full" maxlength="3000" placeholder="Deine Nachricht *" required></textarea>
+          <input type="text" id="cName" aria-label="Name" placeholder="Name *" autocomplete="name" maxlength="80" class="full" required/>
+          <input type="email" id="cMail" aria-label="E-Mail-Adresse" placeholder="E-Mail-Adresse *" autocomplete="email" maxlength="120" class="full" required/>
+          <input type="tel" id="cPhone" aria-label="Telefon (optional)" placeholder="Telefon (optional)" autocomplete="tel" maxlength="40" class="full"/>
+          <textarea id="cMsg" class="full" maxlength="3000" aria-label="Deine Nachricht" placeholder="Deine Nachricht *" required></textarea>
         </div>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-        <label class="consent"><input type="checkbox" id="cConsent"/><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gespeichert und verwendet werden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>. *</span></label>
+        <label class="consent"><input type="checkbox" id="cConsent"/><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gespeichert und verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span></label>
         <button type="submit" class="btn btn-primary" id="cSubmit" style="width:100%;justify-content:center">Nachricht senden</button>
         <div class="book-error" id="contactError" role="alert"></div>
       </form>
@@ -679,6 +696,7 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -691,6 +709,7 @@ html{scroll-padding-top:calc(var(--pb-h) + 78px)}
     <div class="foot-bottom">
       <span>© 2026 Paul's Gym · 24/7 Fitness mit persönlicher Betreuung</span>
       <span>Konzept &amp; Design · Mücahit Acar</span>
+      <span class="legal-proto">Portfolio: <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
     </div>
   </div>
 </footer>
@@ -707,8 +726,8 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // burger
 const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
-burger.addEventListener('click',()=>{burger.classList.toggle('x');navLinks.classList.toggle('open')});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('x');navLinks.classList.remove('open')}));
+burger.addEventListener('click',()=>{burger.classList.toggle('x');const o=navLinks.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('x');navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
 
 // reveal on scroll
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
@@ -725,7 +744,7 @@ counters.forEach(c=>co.observe(c));
 
 // 3D tilt (cards + hero) — disabled on touch
 const isTouch=window.matchMedia('(pointer:coarse)').matches;
-if(!isTouch){
+if(!isTouch && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelectorAll('.tilt').forEach(card=>{
     card.addEventListener('mousemove',e=>{
       const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
